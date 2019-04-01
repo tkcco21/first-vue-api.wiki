@@ -56,6 +56,13 @@ $ git --version # v2
 ### Firewall
 ### SSL
 ### Nginx
+
+```
+$ sudo yum install http://nginx.org/packages/centos/7/noarch/RPMS/nginx-release-centos-7-0.el7.ngx.noarch.rpm
+$ sudo yum -y install nginx
+$ sudo service nginx start
+```
+
 ### PostgreSQL v11.2
 
 ```
