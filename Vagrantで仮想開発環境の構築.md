@@ -1,6 +1,6 @@
-# Vagrant CentOS7.5
+## Vagrant CentOS7.5
 
-## vagrant初期化
+### vagrant初期化
 ```
 $ vagrant init bento/centos-7.5
 
@@ -11,7 +11,7 @@ config.vm.network "forwarded_port", guest: 80, host: 8080
 config.vm.network "private_network", ip: 192.168.33.10 // 任意で変えてください
 ```
 
-## ローカルのhostファイルに追記
+### ローカルのhostファイルに追記
 ```
 $ sudo vi /etc/hosts
 
@@ -19,11 +19,18 @@ $ sudo vi /etc/hosts
 192.168.33.10 dev.first-vue.com
 ```
 
+### ゲストOSにログイン
+
+```
+$ vagrant up
+$ vagrant ssh
+```
 
 
-- 
-- vagrant up
-- vagrant ssh
+
+
+
+
 - sudo yum upgrade
 
 タイムゾーンの変更（cpコマンド）
