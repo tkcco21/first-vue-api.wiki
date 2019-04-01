@@ -76,3 +76,14 @@ $ sudo su - postgres # PostgreSQLに入る
 ```
 
 ### Node.js
+
+```
+$ git clone https://github.com/creationix/nvm.git ~/.nvm
+$ vi ~/.bash_profile
+
+# 以下を追記
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+
+$ source ~/.bash_profile
+```
