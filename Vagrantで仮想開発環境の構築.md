@@ -1,4 +1,6 @@
-## Vagrant CentOS7.5
+# Vagrant CentOS7.5
+
+## ホストOS（Mac）
 
 ### vagrant初期化
 ```
@@ -27,28 +29,43 @@ $ vagrant ssh
 ```
 
 
+## ゲストOS
 
+### yumパッケージを更新
+```
+$ sudo yum update
+```
 
+### タイムゾーンの変更
+```
+$ date # UCTになってる
+$ sudo cp /usr/share/zoneinfo/Japan /etc/localtime
+$ date # JSTになる
+```
 
+### Git
 
-- sudo yum upgrade
+```
+$ git --version # コマンドが見つからない or v1.x なら、v2をインストール
+$ sudo yum remove git # 上記でv1なら一回削除
+$ sudo yum install https://centos7.iuscommunity.org/ius-release.rpm
+$ sudo yum install git2u
+$ git --version # v2
+```
 
-タイムゾーンの変更（cpコマンド）
-- date  => UCTになってる
-- sudo cp /usr/share/zoneinfo/Japan /etc/localtime
-- date  => JSTになる
+### Firewall
+### SSL
+### Nginx
+### PostgreSQL v11.2
 
-postgreSQL(psql (PostgreSQL) 11.2)
-- sudo yum install https://download.postgresql.org/pub/repos/yum/11/redhat/rhel-7-x86_64/pgdg-centos11-11-2.noarch.rpm
-- sudo yum -y install postgresql11-server postgresql11
-- sudo /usr/pgsql-11/bin/postgresql-11-setup initdb
-- sudo systemctl start postgresql-11
-- systemctl status postgresql-11  => 確認用のコマンド
+```
+$ sudo yum install https://download.postgresql.org/pub/repos/yum/11/redhat/rhel-7-x86_64/pgdg-centos11-11-2.noarch.rpm
+$ sudo yum -y install postgresql11-server postgresql11
+$ sudo /usr/pgsql-11/bin/postgresql-11-setup initdb
+$ psql --version # バージョンの確認
+$ sudo systemctl start postgresql-11
+$ systemctl status postgresql-11 # 確認用のコマンド
+$ sudo su - postgres # PostgreSQLに入る
+```
 
-postgreSQLに入る
-- 【これなくてもいい】sudo passwd postgres  => dev.$tkcco21
-- sudo su - postgres
-- exit  => 出る（vagrant sshしてる状態）
-- psql --version（postgreSQLのバージョンの確認）
-
-https://xn--o9j8h1c9hb5756dt0ua226amc1a.com/?p=3161
+### Node.js
