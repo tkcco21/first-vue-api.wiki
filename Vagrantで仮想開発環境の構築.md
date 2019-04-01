@@ -53,15 +53,37 @@ $ sudo yum install git2u
 $ git --version # v2
 ```
 
-### Firewall
-### SSL
 ### Nginx
 
 ```
 $ sudo yum install http://nginx.org/packages/centos/7/noarch/RPMS/nginx-release-centos-7-0.el7.ngx.noarch.rpm
 $ sudo yum -y install nginx
 $ sudo service nginx start
+$ systemctl status nginx # ステータスの確認
 $ sudo systemctl enable nginx
+```
+
+### Firewall
+
+```
+$ sudo iptables -I INPUT -p tcp -m tcp --dport 80 -j ACCEPT
+$ sudo iptables -I INPUT -p tcp -m tcp --dport 443 -j ACCEPT
+```
+
+### SSL
+
+```
+$ sudo mkdir /etc/ssl/private
+$ sudo chmod 700 /etc/ssl/private
+
+$ sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout /etc/ssl/private/nginx-selfsigned.key -out /etc/ssl/certs/nginx-selfsigned.crt
+# ここで質問が出る。答えても答えなくても
+
+$ sudo openssl dhparam -out /etc/ssl/certs/dhparam.pem 2048
+```
+
+```
+$ sudo vi /etc/nginx/conf.d/ssl.conf
 ```
 
 ### PostgreSQL v11.2
