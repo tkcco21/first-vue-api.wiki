@@ -86,4 +86,6 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
 
 $ source ~/.bash_profile
+
+$ nvm install v10.15.0
 ```
