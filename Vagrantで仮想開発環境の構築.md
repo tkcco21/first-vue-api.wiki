@@ -185,5 +185,3 @@ $ source ~/.bash_profile
 
 $ nvm install v10.15.0
 ```
-
-https://dev.first-vue.com
